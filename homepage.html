@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Uniwise | Find the Right University Based on Your Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f8f9fa",
+              "tertiary-fixed-dim": "#adc6ff",
+              "on-tertiary-fixed": "#001a41",
+              "secondary-fixed-dim": "#b1c7f2",
+              "primary-container": "#1a73e8",
+              "on-secondary-container": "#445a7f",
+              "on-secondary": "#ffffff",
+              "on-tertiary-fixed-variant": "#004494",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-fixed-variant": "#31476b",
+              "tertiary-container": "#2a73e1",
+              "tertiary-fixed": "#d8e2ff",
+              "surface": "#f8f9fa",
+              "primary": "#005bbf",
+              "on-primary-container": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "surface-container": "#edeeef",
+              "secondary-fixed": "#d6e3ff",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-container": "#bcd2fe",
+              "primary-fixed": "#d8e2ff",
+              "secondary": "#495f84",
+              "on-tertiary-container": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#f0f1f2",
+              "error": "#ba1a1a",
+              "surface-bright": "#f8f9fa",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#004493",
+              "on-surface": "#191c1d",
+              "surface-tint": "#005bc0",
+              "on-error-container": "#93000a",
+              "on-primary-fixed": "#001a41",
+              "inverse-primary": "#adc7ff",
+              "tertiary": "#005ac0",
+              "primary-fixed-dim": "#adc7ff",
+              "outline-variant": "#c1c6d6",
+              "surface-container-low": "#f3f4f5",
+              "inverse-surface": "#2e3132",
+              "on-primary": "#ffffff",
+              "outline": "#727785",
+              "on-surface-variant": "#414754",
+              "error-container": "#ffdad6",
+              "surface-variant": "#e1e3e4",
+              "on-background": "#191c1d",
+              "on-secondary-fixed": "#001b3d"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #005bbf 0%, #1a73e8 100%);
+        }
+        .soft-shadow {
+            box-shadow: 0 20px 40px rgba(0, 27, 61, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-8 py-4 mx-auto max-w-7xl">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-bold text-blue-700 dark:text-blue-400 font-manrope tracking-tight">Uniwise</span>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-600 font-manrope tracking-tight py-1" href="#">Universities</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-manrope tracking-tight hover:text-blue-500 transition-colors duration-200 py-1" href="#">Courses</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-manrope tracking-tight hover:text-blue-500 transition-colors duration-200 py-1" href="#">Scholarships</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium font-manrope tracking-tight hover:text-blue-500 transition-colors duration-200 py-1" href="#">Guidance</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 font-medium px-4 py-2 hover:text-blue-500 transition-colors">Login</button>
+<button class="editorial-gradient text-white px-6 py-2.5 rounded-md font-semibold soft-shadow active:opacity-80 transition-all">Signup</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-20 pb-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="max-w-3xl">
+<span class="inline-block px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-sm font-semibold mb-6 tracking-wide">AI-POWERED MATCHING</span>
+<h1 class="font-headline text-6xl md:text-7xl font-extrabold text-on-primary-fixed leading-[1.1] tracking-tight mb-8">
+                        Find the Right University Based on Your Profile
+                    </h1>
+<p class="text-xl text-on-surface-variant font-body leading-relaxed mb-12 max-w-2xl">
+                        Your academic journey is unique. We analyze your CGPA, test scores, and budget to match you with top-tier global institutions tailored for your success.
+                    </p>
+</div>
+<!-- Search Bento Box -->
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow mt-12 grid grid-cols-1 md:grid-cols-5 gap-6 items-end border border-outline-variant/10">
+<div class="space-y-2">
+<label class="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant px-1">CGPA (out of 4.0)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-none rounded-lg px-4 py-4 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all" placeholder="e.g. 3.85" step="0.01" type="number"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant px-1">IELTS Score</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-none rounded-lg px-4 py-4 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all" placeholder="e.g. 7.5" step="0.5" type="number"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant px-1">Max Budget ($)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-none rounded-lg px-4 py-4 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all" placeholder="e.g. 35,000" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold uppercase tracking-widest text-on-surface-variant px-1">Preferred Country</label>
+<select class="w-full bg-surface-container-high border-none rounded-lg px-4 py-4 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all appearance-none">
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>Germany</option>
+</select>
+</div>
+<button class="editorial-gradient text-white h-[60px] rounded-lg font-bold text-lg flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">rocket_launch</span>
+                        Start Exploring
+                    </button>
+</div>
+</div>
+<!-- Background Aesthetic -->
+<div class="absolute top-0 right-0 -z-10 w-1/2 h-full">
+<img alt="Modern university campus architecture" class="w-full h-full object-cover opacity-20 [mask-image:linear-gradient(to_left,black_20%,transparent_100%)]" data-alt="Modern university campus architecture with glass buildings and green lawns under a soft morning sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4NWnRAbUjhTzqIBnT7YlfRnUuAtXjub_gK3v6T30zAbXnUyTTSV2dBn6FUmP6ew2Ux6yTKvQIYL5eP1DJz2kFlcoJDoLDkKh-qQLz2FwCF7yrH7-HZaw4K-TkxN3YUsHh92RJWYjKVDhU14X56_B_DJLubwdN-mu7RQPcf1ccysUpMDO_6tnylmrG7BvmIATLpMEm-HfhncPzJEBTkeUe4qjJ8rCHdk0I-WoFQNmqWU7X1MQjogTi3fELd3azO6Ia5DFlv31rDBE"/>
+</div>
+</section>
+<!-- Top Universities (Asymmetric Cards) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="font-headline text-4xl font-extrabold text-on-primary-fixed mb-4">Top Universities</h2>
+<p class="text-on-surface-variant text-lg">Curated global rankings based on academic excellence and employment rate.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        View All Universities <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Featured University Card -->
+<div class="md:col-span-7 bg-surface-container-lowest rounded-xl overflow-hidden soft-shadow flex flex-col md:flex-row border border-outline-variant/10 group cursor-pointer">
+<div class="md:w-1/2 overflow-hidden">
+<img alt="Academic building" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Majestic red brick university building with ivy climbing the walls and clock tower in a classic collegiate style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsUMymsOg6az4duAhwptZamb3HuIRHZfnHKl2EJhfo5SxKImIVK2PM9io1VZGBz0jXt-1MTr7BQQT_mE2LDkwPo_dHfe-OayeWr0cqTA9IHCHXAC8SblfAEMzqgm57zvNEaxp3pFExp98HW1rix-CcbERaVF9VTsF7IRc95xmCIAS_eqLqE9PPQ-f43_kkH4gJRWgwMDaQJIkKxKmWZxbK1zHrWGtSz7t0PJgNMB88ypVKhi-EKJpH3RNwKQflurBcnSXNRte_P6w"/>
+</div>
+<div class="p-10 md:w-1/2 flex flex-col justify-center">
+<span class="text-blue-600 font-bold text-sm tracking-widest mb-2">UNITED KINGDOM</span>
+<h3 class="font-headline text-3xl font-bold mb-4">University of Oxford</h3>
+<p class="text-on-surface-variant mb-8 line-clamp-3">A unique and historic institution, Oxford is the oldest university in the English-speaking world.</p>
+<div class="flex items-center gap-6">
+<div>
+<span class="block text-xl font-bold">#1</span>
+<span class="text-xs text-on-surface-variant uppercase tracking-tighter">Global Rank</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/20"></div>
+<div>
+<span class="block text-xl font-bold">98%</span>
+<span class="text-xs text-on-surface-variant uppercase tracking-tighter">Employability</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Card Stack -->
+<div class="md:col-span-5 flex flex-col gap-8">
+<div class="bg-surface-container-lowest p-8 rounded-xl soft-shadow border border-outline-variant/10 group cursor-pointer flex items-center gap-6">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+<img alt="Stanford University" class="w-full h-full object-cover group-hover:scale-110 transition-all" data-alt="Sunlit palm tree lined walkway at Stanford University campus with iconic terracotta roofs in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4zQM_7JOa2tQ4zc37c3eJoaPIA4GTtIPmHzzlQ4skR0t6D-jPhJUQGer4rs7AjjShDWe31nMxAKoOa9pUa3EF4Fs7gGtZhyiCb_64pE82U2hp0VSdE8w9AR6PJZGPnXhkc7f0e-B5C_FQ6hJgIfAiwv2yIdB2S5if8wMFkhLWk2OH37TCc27JgW2eC_-hV20z7QUhCfrQ9o12MLvlIr8G65MR5GV5foYx38KY39XzMAi98z9BWnd6eV4I7RiV4kLNeS7SHiJowZE"/>
+</div>
+<div>
+<span class="text-blue-600 font-bold text-xs tracking-widest">USA</span>
+<h4 class="font-headline text-xl font-bold">Stanford University</h4>
+<p class="text-on-surface-variant text-sm mt-1">Silicon Valley's academic heart.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl soft-shadow border border-outline-variant/10 group cursor-pointer flex items-center gap-6">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+<img alt="ETH Zurich" class="w-full h-full object-cover group-hover:scale-110 transition-all" data-alt="Modern geometric facade of a research university building in Zurich with bright clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6dKkYIPdtdX-iviSU-T9s4EFBzc6fHfr_tb7S_HbSSCpHA_6n6b_UOoA7ywn7PTIX6PhySiDvxSV1edo0ZJPm2DeJbyiYi9FLASxXfiavduR9ONICgtdQ0b2Jgcb-CbDahpr5PiQfpZcT2XuGkDJ7wuWEMtu7CjH-ibEMWU5Thhg_lueZ-NCGol2V4wHqTjd-mSS7loALrLG_QcxoE0wusbOSe8Xv3czVpuubk2c215hnMDoCNcmaw0HFI5uGwfGCCFzLKQIMjKw"/>
+</div>
+<div>
+<span class="text-blue-600 font-bold text-xs tracking-widest">SWITZERLAND</span>
+<h4 class="font-headline text-xl font-bold">ETH Zurich</h4>
+<p class="text-on-surface-variant text-sm mt-1">Global leader in STEM and tech.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Courses Grid -->
+<section class="py-24">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="font-headline text-4xl font-extrabold text-on-primary-fixed mb-4">Popular Courses</h2>
+<p class="text-on-surface-variant text-lg">High-demand programs with the strongest return on investment.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="p-8 rounded-xl bg-surface-container-low hover:bg-white hover:soft-shadow border border-transparent hover:border-outline-variant/20 transition-all group">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">code</span>
+</div>
+<h3 class="font-headline text-xl font-bold mb-2">Computer Science</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">AI, Data Science, and Software Engineering specializations.</p>
+</div>
+<div class="p-8 rounded-xl bg-surface-container-low hover:bg-white hover:soft-shadow border border-transparent hover:border-outline-variant/20 transition-all group">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<h3 class="font-headline text-xl font-bold mb-2">Data Analytics</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Master the power of big data in modern business landscapes.</p>
+</div>
+<div class="p-8 rounded-xl bg-surface-container-low hover:bg-white hover:soft-shadow border border-transparent hover:border-outline-variant/20 transition-all group">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h3 class="font-headline text-xl font-bold mb-2">MBA &amp; Finance</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Strategic leadership and global financial market expertise.</p>
+</div>
+<div class="p-8 rounded-xl bg-surface-container-low hover:bg-white hover:soft-shadow border border-transparent hover:border-outline-variant/20 transition-all group">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<h3 class="font-headline text-xl font-bold mb-2">Public Health</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Addressing global health challenges through research and policy.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Study Destinations (Country Badges) -->
+<section class="py-24 bg-on-primary-fixed text-white relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<h2 class="font-headline text-4xl font-extrabold mb-12 text-center">Global Study Destinations</h2>
+<div class="flex flex-wrap justify-center gap-6">
+<div class="px-8 py-6 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer">
+<span class="text-3xl">🇺🇸</span>
+<span class="font-bold text-lg">United States</span>
+</div>
+<div class="px-8 py-6 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer">
+<span class="text-3xl">🇬🇧</span>
+<span class="font-bold text-lg">United Kingdom</span>
+</div>
+<div class="px-8 py-6 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer">
+<span class="text-3xl">🇨🇦</span>
+<span class="font-bold text-lg">Canada</span>
+</div>
+<div class="px-8 py-6 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer">
+<span class="text-3xl">🇦🇺</span>
+<span class="font-bold text-lg">Australia</span>
+</div>
+<div class="px-8 py-6 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 flex items-center gap-4 hover:bg-white/10 transition-all cursor-pointer">
+<span class="text-3xl">🇩🇪</span>
+<span class="font-bold text-lg">Germany</span>
+</div>
+</div>
+</div>
+<!-- Decorative Map Background -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" data-alt="World map outline in glowing points of light on a dark navy background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBN43vBfJL_xbnCy9QwyO-cfWPT9ID0GbtOFiwMa2aFmXwAGvNMJ2HoqzZQTUHZCa7VAu0qzStBax63dhIUoDwFRxAui4R0VBvbm5RJD4QCOjoz68mt8JVwVzr0EBERc5yGlsR7euUV4DXU6jPfdLuNFG3-zB9BInLaGAWcFHWi2sweJn0y3qAo82eQ-H4y7CgNiUn473Bt-gonuyMvCb1GWXfZhaWU_FzvBPkE29isinm0wgBG7YjEPwA7Ph_4rw9ejZo6pXO8HIQ'); background-position: center; background-size: cover;">
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-24">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-20">
+<h2 class="font-headline text-4xl font-extrabold text-on-primary-fixed mb-4">How it Works</h2>
+<p class="text-on-surface-variant text-lg">Four simple steps to your dream university.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+<!-- Progress Line (Desktop) -->
+<div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-outline-variant/30 -z-10"></div>
+<div class="text-center space-y-6">
+<div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto soft-shadow text-2xl font-bold ring-8 ring-white">1</div>
+<h4 class="font-headline text-xl font-bold">Build Profile</h4>
+<p class="text-on-surface-variant text-sm">Enter your academic scores, budget, and goals.</p>
+</div>
+<div class="text-center space-y-6">
+<div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto soft-shadow text-2xl font-bold ring-8 ring-white">2</div>
+<h4 class="font-headline text-xl font-bold">Smart Match</h4>
+<p class="text-on-surface-variant text-sm">Our AI matches you with the best-fit programs.</p>
+</div>
+<div class="text-center space-y-6">
+<div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto soft-shadow text-2xl font-bold ring-8 ring-white">3</div>
+<h4 class="font-headline text-xl font-bold">Apply Easy</h4>
+<p class="text-on-surface-variant text-sm">One-click application management to multiple colleges.</p>
+</div>
+<div class="text-center space-y-6">
+<div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto soft-shadow text-2xl font-bold ring-8 ring-white">4</div>
+<h4 class="font-headline text-xl font-bold">Get Accepted</h4>
+<p class="text-on-surface-variant text-sm">Receive offers and start your international journey.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 max-w-7xl mx-auto px-8 mb-24">
+<div class="editorial-gradient rounded-3xl p-16 flex flex-col md:flex-row items-center justify-between text-white gap-12 soft-shadow overflow-hidden relative">
+<div class="relative z-10 max-w-xl">
+<h2 class="font-headline text-4xl md:text-5xl font-extrabold mb-6">Ready to start your global education journey?</h2>
+<p class="text-white/80 text-xl mb-8">Join over 50,000 students who found their perfect match last year.</p>
+<div class="flex gap-4">
+<button class="bg-white text-primary px-8 py-4 rounded-lg font-bold text-lg hover:bg-surface-bright transition-colors active:scale-[0.98]">Get Started Now</button>
+<button class="border border-white/30 hover:bg-white/10 px-8 py-4 rounded-lg font-bold text-lg transition-colors active:scale-[0.98]">Talk to Expert</button>
+</div>
+</div>
+<div class="relative z-10 hidden md:block w-72">
+<span class="material-symbols-outlined text-[12rem] text-white/10 rotate-12">school</span>
+</div>
+<!-- Abstract Grain -->
+<div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCM7tEdnbEc1qqGrHtl4fUkR3qrCKKshhhjaJSr4OMuGbuEpD27KUDzc052WlTulKkM8ixU2Z1QU6UGUUHuspmW4Fn-McS6Ztj_tYiP39EncqLX_G3gqzfI4k3YRWdhDTAjYvS62OnPuoUT31YQ4r3oGQOVQ7ilTYzJRx6k-jMTDG9RZHOZTv7tpOBRjuA21MZlrUXr5Ivc3mEoggVUaymXpQ-CuPz5cX9h1wG_GjnQDDMRWl2MDPSJZDaJCIK3PQaiF5ZV7zV1QDI')"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-100 dark:bg-slate-950 w-full py-20 px-8 tonal-shift from surface to surface-container-low">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-manrope font-bold text-2xl text-slate-900 dark:text-white block mb-6">Uniwise</span>
+<p class="text-slate-500 font-inter text-sm leading-relaxed mb-8">
+                    Empowering students worldwide to achieve their academic dreams through technology and guidance.
+                </p>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 hover:bg-primary hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 hover:bg-primary hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined">alternate_email</span>
+</div>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-slate-900 dark:text-white mb-6 uppercase text-xs tracking-widest">Platform</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Browse Universities</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Course Finder</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Scholarship Database</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Student Stories</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-slate-900 dark:text-white mb-6 uppercase text-xs tracking-widest">Support</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Contact Support</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Visa Guidance</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Partner Universities</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">FAQs</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-slate-900 dark:text-white mb-6 uppercase text-xs tracking-widest">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">About Us</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Careers</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 hover:text-blue-700 transition-colors font-inter text-sm" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-slate-200">
+<p class="text-slate-400 font-inter text-sm text-center">
+                © 2024 Uniwise Global Education. All rights reserved. Built for the leaders of tomorrow.
+            </p>
+</div>
+</footer>
+</body></html>
